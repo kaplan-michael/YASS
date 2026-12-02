@@ -1,0 +1,6 @@
+*
+!Containerfile
+!pyproject.toml
+!uv.lock
+!slack_sheet_sync/
+!slack_sheet_sync/*.py

@@ -1,0 +1,15 @@
+[Unit]
+Description=YASS Slack to Google Sheets sync
+
+[Container]
+Image=localhost/yass:local
+Pull=never
+EnvironmentFile=%h/.config/yass/yass.env
+Volume=%h/.local/share/yass:/state:Z
+UserNS=keep-id
+ReadOnly=true
+NoNewPrivileges=true
+
+[Service]
+Type=oneshot
+TimeoutStartSec=10min
