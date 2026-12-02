@@ -49,12 +49,14 @@ class FakeSlackResponse(dict):
 
 
 class FakeWebClient:
-    """Stand-in for slack_sdk.WebClient.users_list with cursor pagination."""
+    """Stand-in for the Slack member list and individual profile lookups."""
 
-    def __init__(self, pages: list[dict]):
+    def __init__(self, pages: list[dict], profiles: dict[str, dict] | None = None):
         # Each page is a dict like {"members": [...], "next_cursor": "abc" | ""}.
         self._pages = pages
+        self._profiles = profiles or {}
         self.seen_cursors: list[str | None] = []
+        self.seen_profiles: list[str] = []
 
     def users_list(self, limit: int = 200, cursor: str | None = None):  # noqa: ARG002
         self.seen_cursors.append(cursor)
@@ -66,6 +68,10 @@ class FakeWebClient:
             "members": page["members"],
             "response_metadata": {"next_cursor": next_cursor},
         }
+
+    def users_profile_get(self, *, user: str) -> dict:
+        self.seen_profiles.append(user)
+        return {"profile": self._profiles.get(user, {})}
 
 
 @pytest.fixture

@@ -12,6 +12,7 @@ import sys
 import time
 
 from slack_sdk import WebClient
+from slack_sdk.http_retry.builtin_handlers import RateLimitErrorRetryHandler
 
 from .config import Config, ConfigError
 from .sheet_sink import open_worksheet, sync_members
@@ -27,6 +28,7 @@ log = logging.getLogger("slack_sheet_sync")
 
 def run_once(config: Config, dry_run: bool = False) -> None:
     client = WebClient(token=config.slack_bot_token)
+    client.retry_handlers.append(RateLimitErrorRetryHandler())
     worksheet = open_worksheet(config)
     members = fetch_members(client, config.section_field_id)
     stats = sync_members(worksheet, members, dry_run=dry_run)

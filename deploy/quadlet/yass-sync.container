@@ -2,8 +2,9 @@
 Description=YASS Slack to Google Sheets sync
 
 [Container]
-Image=localhost/yass:local
-Pull=never
+Image=ghcr.io/kaplan-michael/yass:latest
+Pull=IfNotPresent
+AutoUpdate=registry
 EnvironmentFile=%h/.config/yass/yass.env
 Volume=%h/.local/share/yass:/state:Z
 UserNS=keep-id
